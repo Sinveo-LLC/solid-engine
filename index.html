@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-text: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 32px;
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 12px; }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .unit {
+      background: var(--bg);
+      padding: 16px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .unit strong {
+      display: block;
+      font-size: 1.6rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="email"] {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 1.2em;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">Launching Soon</div>
+    <h1>Something new is on the way</h1>
+    <p>We’re putting the finishing touches on the site. Drop your email below and we’ll let you know when it’s live.</p>
+
+    <div class="countdown" aria-label="Launch countdown">
+      <div class="unit"><strong id="days">00</strong><span>Days</span></div>
+      <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+      <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+
+    <form id="notify-form">
+      <input type="email" id="email" placeholder="you@example.com" required aria-label="Email address" />
+      <button type="submit">Notify Me</button>
+    </form>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    // Change this target date to your launch date/time
+    const launchDate = new Date(2027, 1, 1, 0, 0, 0, 0).getTime(); // February 1, 2027
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+    };
+
+    function updateCountdown() {
+      const diff = Math.max(0, launchDate - Date.now());
+      els.days.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      els.hours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      els.minutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      els.seconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("notify-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      document.getElementById("status").textContent = `You're on the list (${email}). Connect this form to a backend or form service to store signups.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
